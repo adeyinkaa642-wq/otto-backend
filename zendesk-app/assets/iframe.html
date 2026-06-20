@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link href="https://cdn.jsdelivr.net/npm/@zendesksk/css-components@1.1.2/dist/css-components.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+  <div id="app" class="c-wrapper">
+    <div id="loading" class="u-display-none">
+      <div class="c-spinner"></div>
+      <p>Loading OTTO order details...</p>
+    </div>
+    
+    <div id="error" class="u-display-none">
+      <div class="c-callout c-callout--error">
+        <strong class="c-callout__title">Error</strong>
+        <p class="c-callout__paragraph" id="error-message"></p>
+      </div>
+    </div>
+
+    <div id="order-details" class="u-display-none">
+      <h3 class="c-heading">Order: <span id="display-order-id"></span></h3>
+      <p class="u-mt-xs">Status: <strong id="display-order-status"></strong></p>
+      <p class="u-mt-xs">Amount: <span id="display-order-amount"></span></p>
+      
+      <h4 class="c-heading u-mt-sm">Items</h4>
+      <ul class="c-list" id="display-order-items">
+      </ul>
+
+      <div class="u-mt-sm">
+        <button id="btn-cancel" class="c-btn c-btn--danger c-btn--sm u-mr-sm">Cancel Order</button>
+        <button id="btn-refund" class="c-btn c-btn--basic c-btn--sm u-mr-sm">Refund</button>
+        <a id="btn-open-otto" class="c-btn c-btn--basic c-btn--sm" target="_blank">Open in OTTO Portal</a>
+      </div>
+
+      <!-- Cancel Form -->
+      <div id="cancel-form" class="u-display-none u-mt-sm" style="padding: 10px; background-color: #f8f9f9; border-radius: 4px;">
+        <h5 class="c-heading">Cancel Entire Order</h5>
+        <div class="u-mt-xs">
+          <label class="c-txt__label" for="cancel-reason">Reason:</label>
+          <select class="c-txt__input c-txt__input--sm" id="cancel-reason">
+            <option value="CUSTOMER_REQUEST">Customer Request</option>
+            <option value="OUT_OF_STOCK">Out of Stock</option>
+          </select>
+        </div>
+        <div class="u-mt-sm">
+          <button id="btn-submit-cancel" class="c-btn c-btn--danger c-btn--sm">Confirm Cancellation</button>
+        </div>
+      </div>
+      
+      <!-- Refund Form -->
+      <div id="refund-form" class="u-display-none u-mt-sm" style="padding: 10px; background-color: #f8f9f9; border-radius: 4px;">
+        <h5 class="c-heading">Process Refund</h5>
+        <div class="u-mt-xs">
+          <label class="c-txt__label" for="refund-item">Select Item:</label>
+          <select class="c-txt__input c-txt__input--sm" id="refund-item">
+            <!-- Populated dynamically via JS -->
+          </select>
+        </div>
+        <div class="u-mt-xs">
+          <label class="c-txt__label" for="refund-amount">Amount:</label>
+          <input class="c-txt__input c-txt__input--sm" id="refund-amount" type="number" step="0.01">
+        </div>
+        <div class="u-mt-xs">
+          <label class="c-txt__label" for="refund-reason">Reason:</label>
+          <select class="c-txt__input c-txt__input--sm" id="refund-reason">
+            <option value="RETURNED">Returned</option>
+            <option value="CUSTOMER_REQUEST">Customer Request</option>
+            <option value="DEFECTIVE">Defective</option>
+          </select>
+        </div>
+        <div class="u-mt-sm">
+          <button id="btn-submit-refund" class="c-btn c-btn--primary c-btn--sm">Submit Refund</button>
+        </div>
+      </div>
+    </div>
+    
+    <div id="no-order" class="u-display-none">
+      <p class="u-fs-sm u-color-grey-600">No OTTO order ID found in this ticket.</p>
+    </div>
+  </div>
+
+  <script src="https://assets.zendesk.com/apps/sdk/2.0/zaf_sdk.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
